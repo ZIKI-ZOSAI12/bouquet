@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Bouquet for Miss Ayu</title>
+<meta name="claude:search" content="A realistic animated bouquet of lilies and tulips, dedicated to Miss Ayu, with shaded petals, lily buds, spotted throats and stamens, leaves, kraft paper and a satin ribbon. Stems grow, then flowers bloom one by one and the bouquet sways gently. Tap a flower to bloom it again.">
+<style>
+:root{--bg1:#fff6f2;--bg2:#f6dfe4;--ink:#5a2a3c;--muted:#8a5a6b;--btn:#c94a73;--btnink:#fff;--spark:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2c1c33;--bg2:#150d1b;--ink:#ffd9e6;--muted:#c9a0b5;--btn:#e8799c;--btnink:#2a1020;--spark:#ffd9f0}}
+:root[data-theme="dark"]{--bg1:#2c1c33;--bg2:#150d1b;--ink:#ffd9e6;--muted:#c9a0b5;--btn:#e8799c;--btnink:#2a1020;--spark:#ffd9f0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 12px;text-align:center}
+h1{font-weight:400;font-size:1.6rem;margin:0 0 2px}
+p{margin:0 0 6px;color:var(--muted);font-size:.95rem}
+svg{width:min(92vw,430px);height:auto;max-height:72vh;overflow:visible;display:block}
+button{margin-top:10px;font:inherit;background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:10px 24px;cursor:pointer}
+.fl{cursor:pointer}
+.sway{transform-origin:200px 520px;animation:sway 7s ease-in-out infinite alternate}
+.stem{fill:none;stroke:#3f7a35;stroke-width:4.4;stroke-linecap:round;stroke-dasharray:1}
+.stem2{fill:none;stroke:#8cc267;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1;opacity:.55}
+.leaf{transform-origin:200px 450px}
+.p{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--a)) scale(var(--sc,1))}
+.tw{fill:var(--spark);opacity:.5}
+.go .stem,.go .stem2{animation:grow 1.3s ease-out both;animation-delay:var(--sd)}
+.go .leaf{animation:lf 1.3s ease-out both;animation-delay:var(--ld)}
+.go .p{animation:var(--an,bloom) 2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) + var(--k,0s))}
+.go .st{animation:var(--fn,fade) 1s ease both;animation-delay:calc(var(--d) + 1.2s)}
+.go .tw{animation:twinkle 3s ease-in-out infinite;animation-delay:var(--td)}
+@keyframes grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lf{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bloom{from{transform:rotate(calc(var(--a)*.12)) scale(calc(var(--sc,1)*.3))}to{transform:rotate(var(--a)) scale(var(--sc,1))}}
+@keyframes bloomB{from{transform:rotate(calc(var(--a)*.12)) scale(calc(var(--sc,1)*.3))}to{transform:rotate(var(--a)) scale(var(--sc,1))}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeB{from{opacity:0}to{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
+@keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+@media (prefers-reduced-motion:reduce){.go *,.sway{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<h1>A bouquet for Miss Ayu</h1>
+<p>Lilies and tulips, in full bloom</p>
+<svg id="b" viewBox="0 0 400 570" role="img" aria-label="A bouquet of lilies and tulips for Miss Ayu, wrapped in paper with a satin ribbon"></svg>
+<p>Tap a flower to watch it bloom again.</p>
+<button id="re" type="button">Bloom again</button>
+<script>
+var svg=document.getElementById('b'),defs='',sp='',st='',lf='',hd='',n=0;
+function g(c){var i='g'+n++,s='';c.forEach(function(x,k){s+='<stop offset="'+(k/(c.length-1)).toFixed(2)+'" stop-color="'+x+'"/>'});defs+='<linearGradient id="'+i+'" x1="0" y1="1" x2="0" y2="0">'+s+'</linearGradient>';return i}
+defs+='<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a0020" stop-opacity=".28"/></linearGradient>'
++'<linearGradient id="wr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e8d6"/><stop offset=".5" stop-color="#e9c8ab"/><stop offset="1" stop-color="#d9ac8a"/></linearGradient>'
++'<linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a82a52"/><stop offset=".5" stop-color="#f27a9f"/><stop offset="1" stop-color="#a82a52"/></linearGradient>'
++'<linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2c6330"/><stop offset="1" stop-color="#76b556"/></linearGradient>'
++'<filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#2a0a18" flood-opacity=".3"/></filter>'
++'<filter id="bl"><feGaussianBlur stdDeviation="5"/></filter>';
+for(var i=0;i<16;i++){sp+='<circle class="tw" cx="'+(Math.random()*400|0)+'" cy="'+(Math.random()*480|0)+'" r="'+(1+Math.random()*2).toFixed(1)+'" style="--td:'+(Math.random()*3).toFixed(1)+'s"/>'}
+var PT='M0,0 C-28,-4 -36,-46 -8,-76 Q0,-84 8,-76 C36,-46 28,-4 0,0Z',
+PL='M0,0 C-22,-10 -34,-48 -9,-88 Q-3,-97 3,-91 C30,-54 22,-14 0,0Z',
+PB='M0,0 C-13,-12 -14,-46 0,-70 C14,-46 13,-12 0,0Z';
+var F=[
+['b',34,318,.9,['#6f9c48','#b9d07a','#f4a3c3']],
+['b',368,314,.9,['#6f9c48','#c4d684','#ffc9a0']],
+['t',52,222,.9,['#d9c7e8','#8e4fb3','#5a2784']],
+['t',350,222,.9,['#ffe08a','#ff8a3d','#e0501a']],
+['t',148,132,1,['#f4e3a0','#e0343f','#9c1229']],
+['t',254,126,1,['#fff6b0','#ffd83a','#f0a000']],
+['t',200,86,1.05,['#ffffff','#ffb3c8','#ec6590']],
+['l',104,292,.8,['#cfe08a','#fffbe6','#ffffff','#f0eefc']],
+['l',298,288,.8,['#e9d86a','#ff9a4d','#ffb98a','#ffe9d6']],
+['l',200,212,.92,['#cfe08a','#e84a86','#f7a1c0','#fff4f8']]
+];
+F.forEach(function(f,i){
+ var t=f[0],x=f[1],y=f[2],s=f[3],id=g(f[4]),d=(1.1+i*.27).toFixed(2);
+ var cx=200+(x-200)*.35,cy=(450+y)/2+20,r=Math.atan2(x-cx,-(y-cy))*180/Math.PI;
+ var dd='M200,450 Q'+cx+','+cy+' '+x+','+y;
+ st+='<path class="stem" pathLength="1" style="--sd:'+(i*.1).toFixed(2)+'s" d="'+dd+'"/><path class="stem2" pathLength="1" style="--sd:'+(i*.1).toFixed(2)+'s" d="'+dd+'" transform="translate(-1 0)"/>';
+ var h='';
+ if(t=='b'){
+  h='<g class="p" style="--a:0deg"><path d="'+PB+'" fill="url(#'+id+')"/><path d="'+PB+'" fill="url(#sh)"/><path d="M0,-2 C-2,-26 -2,-48 0,-66" stroke="rgba(60,90,30,.4)" fill="none"/></g>';
+ }else if(t=='t'){
+  [[-25,.97],[25,.97],[-12,1],[12,1],[0,.98]].forEach(function(a){
+   h+='<g class="p" style="--a:'+a[0]+'deg;--sc:'+a[1]+'"><path d="'+PT+'" fill="url(#'+id+')" stroke="rgba(70,0,25,.2)" stroke-width=".7"/><path d="'+PT+'" fill="url(#sh)"/><path d="M0,-8 C-3,-30 -2,-55 0,-74" stroke="rgba(255,255,255,.28)" fill="none"/></g>'});
+ }else{
+  [0,120,240,60,180,300].forEach(function(a,j){
+   var sp2='';[[-5,-18],[4,-26],[-3,-36],[5,-45],[-4,-54],[2,-62]].forEach(function(q){sp2+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.4" fill="#8a1f4f" opacity=".75"/>'});
+   h+='<g class="p" style="--a:'+a+'deg;--k:'+(j>2?.14:0)+'s"><path d="'+PL+'" fill="url(#'+id+')" stroke="rgba(70,0,25,.16)" stroke-width=".7"/><path d="'+PL+'" fill="url(#sh)"/><path d="M0,-4 C-3,-30 -2,-60 -1,-82" stroke="#b3286a" stroke-opacity=".3" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M0,-4 C-2,-30 -1,-60 0,-84" stroke="#fff" stroke-opacity=".35" fill="none"/>'+sp2+'</g>'});
+  h+='<g class="st">';
+  for(var k=0;k<6;k++){var a=k*60+25,q=a*Math.PI/180,ex=(Math.sin(q)*34).toFixed(1),ey=(-Math.cos(q)*34).toFixed(1),mx=(Math.sin(q)*17).toFixed(1),my=(-Math.cos(q)*17-4).toFixed(1);
+   h+='<path d="M0,0 Q'+mx+','+my+' '+ex+','+ey+'" stroke="#a9c46a" stroke-width="1.6" fill="none"/><ellipse cx="'+ex+'" cy="'+ey+'" rx="3" ry="7" fill="#7a3012" transform="rotate('+(a+8)+' '+ex+' '+ey+')"/><ellipse cx="'+ex+'" cy="'+ey+'" rx="1.4" ry="4.5" fill="#d9822b" opacity=".8" transform="rotate('+(a+8)+' '+ex+' '+ey+')"/>'}
+  h+='<path d="M0,0 Q6,-22 3,-42" stroke="#9ab85a" stroke-width="2.2" fill="none"/><circle cx="3" cy="-44" r="3" fill="#c2d36a"/></g>';
+ }
+ hd+='<g class="fl" filter="url(#ds)" transform="translate('+x+' '+y+') rotate('+r.toFixed(1)+') scale('+s+')" style="--d:'+d+'s" data-d="'+d+'" data-t="0">'+h+'</g>';
+});
+var LV=[['M200,455 C140,440 90,430 52,396 C110,388 170,410 200,455Z','M200,455 C150,432 100,412 56,398'],
+['M200,455 C260,440 310,430 348,396 C290,388 230,410 200,455Z','M200,455 C250,432 300,412 344,398'],
+['M200,450 C150,430 96,392 66,336 C122,350 178,392 200,450Z','M200,450 C150,415 105,375 68,338'],
+['M200,450 C250,430 304,392 334,336 C278,350 222,392 200,450Z','M200,450 C250,415 295,375 332,338'],
+['M200,450 C176,420 150,372 140,330 C170,356 196,400 200,450Z','M200,450 C182,410 160,365 141,331'],
+['M200,450 C224,420 250,372 260,330 C230,356 204,400 200,450Z','M200,450 C218,410 240,365 259,331']];
+LV.forEach(function(p,i){lf+='<g class="leaf" style="--ld:'+(.3+i*.12).toFixed(2)+'s"><path d="'+p[0]+'" fill="url(#lg)"/><path d="'+p[1]+'" stroke="#bfe39b" stroke-opacity=".6" stroke-width="1.2" fill="none"/></g>'});
+var wrap='<ellipse cx="200" cy="556" rx="74" ry="9" fill="#000" opacity=".22" filter="url(#bl)"/>'
++'<path d="M88,376 Q144,358 200,372 Q256,358 312,376 L224,548 Q200,556 176,548Z" fill="url(#wr)"/>'
++'<path d="M88,376 Q144,358 200,372 Q256,358 312,376" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>'
++'<path d="M200,372 L200,550" stroke="rgba(120,70,40,.18)" fill="none"/><path d="M144,366 L190,548 M256,366 L210,548 M116,372 L184,546 M284,372 L216,546" stroke="rgba(120,70,40,.12)" fill="none"/>'
++'<path d="M100,378 Q150,364 200,376 L196,420 Q150,404 108,420Z" fill="#fff" opacity=".18"/>'
++'<path d="M136,468 Q200,482 264,468 L261,484 Q200,498 139,484Z" fill="url(#rb)"/>'
++'<path d="M200,482 C170,452 148,470 160,492 C172,505 192,490 200,482Z M200,482 C230,452 252,470 240,492 C228,505 208,490 200,482Z" fill="url(#rb)"/>'
++'<path d="M196,486 L178,534 L192,527 L199,490Z M204,486 L222,534 L208,527 L201,490Z" fill="#b8325a"/><circle cx="200" cy="483" r="6" fill="#e0587f"/>';
+svg.innerHTML='<defs>'+defs+'</defs>'+sp+'<g class="sway">'+st+lf+hd+wrap+'</g>';
+svg.setAttribute('class','go');
+svg.addEventListener('click',function(e){
+ var f=e.target.closest('.fl');if(!f)return;
+ var t=f.getAttribute('data-t')=='0'?'1':'0';f.setAttribute('data-t',t);
+ f.style.setProperty('--d','0s');
+ f.style.setProperty('--an',t=='1'?'bloomB':'bloom');
+ f.style.setProperty('--fn',t=='1'?'fadeB':'fade');
+});
+document.getElementById('re').addEventListener('click',function(){
+ svg.setAttribute('class','');void svg.getBoundingClientRect();
+ svg.querySelectorAll('.fl').forEach(function(f){f.style.setProperty('--d',f.getAttribute('data-d')+'s');f.style.setProperty('--an','bloom');f.style.setProperty('--fn','fade');f.setAttribute('data-t','0')});
+ svg.setAttribute('class','go');
+});
+</script>
+</body>
+</html>
